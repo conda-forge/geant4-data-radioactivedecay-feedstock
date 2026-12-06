@@ -1,0 +1,41 @@
+schema_version: 1
+
+context:
+  dataset_name: RadioactiveDecay
+  version: "6.1.4"
+  env_var: G4RADIOACTIVEDATA
+  name: geant4-data-${{ dataset_name | lower }}
+  install_dir: share/Geant4/data/${{ dataset_name }}${{ version }}
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://geant4-data.web.cern.ch/geant4-data/datasets/G4${{ dataset_name }}.${{ version }}.tar.gz
+  sha256: deb1f8603134f0bd00ecfa267f439bc44dd68d39682b0edb1c860ccb55feb187
+  target_directory: dataset
+
+build:
+  number: 1
+  noarch: generic
+  script:
+    - mkdir -p ${PREFIX}/${{ install_dir }}
+    - cp -r dataset/* ${PREFIX}/${{ install_dir }}
+    - ${RECIPE_DIR}/create_activation_scripts.sh ${{ name }} ${{ env_var }} ${{ install_dir }}
+
+tests:
+  - script:
+      - test "$(printenv ${{ env_var }})" = "${CONDA_PREFIX}/${{ install_dir }}"
+      - test -d "${CONDA_PREFIX}/${{ install_dir }}"
+
+about:
+  homepage: https://geant4.web.cern.ch/
+  summary: "GEANT4 data files for radioactive decay hadronic processes"
+  license: LicenseRef-Geant4
+  license_file: CREDIT
+
+extra:
+  recipe-maintainers:
+    - chrisburr
+    - tkittel

@@ -5,7 +5,7 @@ Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/geant4-data-rad
 
 Home: https://geant4.web.cern.ch/
 
-Package license: OTHER
+Package license: LicenseRef-Geant4
 
 Summary: GEANT4 data files for radioactive decay hadronic processes
 

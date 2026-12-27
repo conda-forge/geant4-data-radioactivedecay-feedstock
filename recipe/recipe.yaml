@@ -41,3 +41,4 @@ extra:
   recipe-maintainers:
     - chrisburr
     - tkittel
+    - conda-forge/geant4
